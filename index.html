@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sadlier Vocabulary Unit 9 Presentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0f172a;
+            color: #1e293b;
+            margin: 0;
+            overflow: hidden; 
+        }
+
+        .slide-stage {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            width: 1200px;
+            height: 675px; 
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 50px 100px -20px rgba(0,0,0,0.5);
+            display: none; 
+            flex-direction: column;
+            overflow: hidden;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Top Corner Navigation */
+        .nav-btn-top {
+            position: absolute;
+            top: 24px;
+            padding: 12px 24px;
+            background: #f1f5f9;
+            color: #475569;
+            border-radius: 16px;
+            font-weight: 800;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+            z-index: 50;
+        }
+
+        .nav-btn-top:hover:not(:disabled) {
+            background: #e2e8f0;
+            color: #1e293b;
+            transform: translateY(-2px);
+        }
+
+        .nav-btn-top:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .nav-prev { left: 24px; }
+        .nav-next { right: 24px; }
+
+        /* Speaker UI */
+        .speaker-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            border: none;
+            color: #64748b;
+            box-shadow: 0 6px 0 #cbd5e1;
+        }
+
+        .speaker-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #cbd5e1;
+        }
+
+        .speaker-btn.playing {
+            background: #ef4444;
+            color: white;
+            box-shadow: 0 4px 0 #b91c1c;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .entry-word { color: #ef4444; font-weight: 800; }
+        .highlight { color: #ef4444; font-weight: 800; }
+        .synonym-text { color: #10b981; font-weight: 700; }
+        .antonym-text { color: #f59e0b; font-weight: 700; }
+
+        /* Grade-appropriate Visual Placeholder */
+        .visual-hero {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12rem;
+            position: relative;
+        }
+
+        .visual-hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.3;
+        }
+
+        .progress-indicator {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.4);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.2em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-stage" id="slide-stage">
+        <!-- Slides will be injected here via JavaScript -->
+    </div>
+
+    <div class="progress-indicator" id="progress-val">SLIDE 1 / 21</div>
+
+    <script>
+        const wordData = [
+            { id: 1, word: "accelerate", emoji: "🚀", meaning: "to speed up, cause to move faster; to bring about more quickly", sentence: "The driver stepped on the gas to accelerate the car and pass the truck.", synonyms: "step up, quicken, hasten", antonyms: "slow down, retard, decelerate" },
+            { id: 2, word: "bystander", emoji: "🧍", meaning: "one who looks on or observes, a person present but not taking part", sentence: "A bystander witnessed the accident but was not involved in the crash.", synonyms: "observer, spectator, onlooker", antonyms: "active participant" },
+            { id: 3, word: "canvass", emoji: "🗳️", meaning: "to go through an area in order to procure votes, sales, or opinions; to go over in detail; to discuss", sentence: "The volunteers will canvass the neighborhood to see who plans to vote.", synonyms: "poll, survey, solicit", antonyms: "ignore, neglect" },
+            { id: 4, word: "casual", emoji: "👕", meaning: "happening by chance or on an irregular basis; showing little concern; informal", sentence: "We had a casual meeting at the coffee shop to discuss our weekend plans.", synonyms: "accidental, offhand", antonyms: "formal, intentional, methodical" },
+            { id: 5, word: "downtrodden", emoji: "😔", meaning: "treated unfairly and cruelly, oppressed", sentence: "The downtrodden people finally rose up against the cruel dictator.", synonyms: "mistreated, ground underfoot", antonyms: "uplifted, liberated" },
+            { id: 6, word: "entice", emoji: "🪤", meaning: "to attract, tempt", sentence: "The smell of fresh cookies will entice anyone to enter the kitchen.", synonyms: "lure, beguile, tempt", antonyms: "nauseate, sicken, revolt, repel" },
+            { id: 7, word: "erode", emoji: "🌊", meaning: "to wear away gradually, eat away", sentence: "The constant waves will slowly erode the rocks along the shoreline.", synonyms: "corrode, eat away", antonyms: "nurture, promote, exalt" },
+            { id: 8, word: "flounder", emoji: "🐟", meaning: "to thrash about in a clumsy or ineffective way", sentence: "Without a plan, the team began to flounder during the final minutes of the game.", synonyms: "wallow, struggle", antonyms: "succeed, flourish" },
+            { id: 9, word: "graphic", emoji: "📊", meaning: "lifelike, vivid; relating to the pictorial arts", sentence: "The book provided a graphic description of the explorer's dangerous journey.", synonyms: "lively, colorful, descriptive", antonyms: "dull, boring, unrealistic, colorless" },
+            { id: 10, word: "gruesome", emoji: "😱", meaning: "horrible, revolting, ghastly", sentence: "The horror movie was too gruesome for some people to watch.", synonyms: "gory, hideous, grisly", antonyms: "pleasant, delightful, appealing" },
+            { id: 11, word: "melancholy", emoji: "🎻", meaning: "(adj.) sad, gloomy, unhappy; (n.) sadness, gloominess", sentence: "The rainy weather put her in a melancholy mood all afternoon.", synonyms: "depressed, dejected; dejection, depression", antonyms: "merry, happy, cheerful; joy, elation" },
+            { id: 12, word: "ordeal", emoji: "🧗", meaning: "a difficult or painful experience, a trial", sentence: "Being lost in the woods for two days was a terrifying ordeal.", synonyms: "test, hardship", antonyms: "pleasure, cinch" },
+            { id: 13, word: "parch", emoji: "🏜️", meaning: "to make dry and thirsty; to shrivel with heat", sentence: "The summer sun will parch the soil if we don't water the garden.", synonyms: "dry up, dehydrate, desiccate", antonyms: "soak, drench, saturate, waterlog" },
+            { id: 14, word: "persist", emoji: "🧗‍♂️", meaning: "to continue steadily in a course of action, refuse to stop or be changed; to last, remain", sentence: "If you persist in your efforts, you will eventually reach your goals.", synonyms: "persevere, keep at it, endurance", antonyms: "give up, discontinue" },
+            { id: 15, word: "puny", emoji: "🤏", meaning: "of less than normal strength or size; of no importance", sentence: "The puny kitten was much smaller than the rest of the litter.", synonyms: "undersized, pint-sized, small, weak", antonyms: "robust, brawny, mammoth, gigantic" },
+            { id: 16, word: "quibble", emoji: "🗣️", meaning: "(v.) to evade or belittle a point by raising petty objections; (n.) a petty objection", sentence: "Let's not quibble over small details and focus on the main problem.", synonyms: "nitpick, split hairs, cavil", antonyms: "agree, concur" },
+            { id: 17, word: "ratify", emoji: "🖋️", meaning: "to approve, give formal sanction to, confirm", sentence: "The government must ratify the new treaty before it becomes official.", synonyms: "endorse, uphold, sanction", antonyms: "cancel, repeal, annul, veto" },
+            { id: 18, word: "regal", emoji: "👑", meaning: "royal, kinglike; fit for a king", sentence: "The queen looked truly regal in her long purple velvet gown.", synonyms: "majestic, stately, princely, august", antonyms: "lowly, humble, abject, servile" },
+            { id: 19, word: "stifle", emoji: "😷", meaning: "to smother, prevent from breathing; to hold back or choke off", sentence: "The heat in the crowded room seemed to stifle everyone inside.", synonyms: "strangle, suppress, snuff", antonyms: "nurture, promote, encourage" },
+            { id: 20, word: "vital", emoji: "❤️", meaning: "having great importance, generally necessary to life; essential", sentence: "Fresh water is vital for the survival of all living creatures.", synonyms: "indispensable, fundamental", antonyms: "nonessential, unnecessary" }
+        ];
+
+        let currentSlideIndex = 0;
+        let activeAudio = null;
+
+        function playVocab(id, btn) {
+            if (activeAudio) {
+                activeAudio.pause();
+                activeAudio.currentTime = 0;
+                document.querySelectorAll('.speaker-btn').forEach(i => i.classList.remove('playing'));
+            }
+            const fileName = id.toString().padStart(2, '0') + '.mp3';
+            const audio = new Audio(fileName);
+            audio.onplay = () => btn.classList.add('playing');
+            audio.onended = () => btn.classList.remove('playing');
+            audio.onerror = () => {
+                btn.classList.add('playing');
+                setTimeout(() => btn.classList.remove('playing'), 1000);
+            };
+            audio.play().catch(() => {});
+            activeAudio = audio;
+        }
+
+        function highlightWord(sentence, word) {
+            const regex = new RegExp(`(${word})`, 'gi');
+            return sentence.replace(regex, '<span class="highlight">$1</span>');
+        }
+
+        function createSlides() {
+            const stage = document.getElementById('slide-stage');
+            
+            // Intro Slide
+            const intro = document.createElement('div');
+            intro.className = 'slide active';
+            intro.innerHTML = `
+                <button class="nav-btn-top nav-next" onclick="changeSlide(1)">Start <i class="fas fa-arrow-right"></i></button>
+                <div class="h-full flex flex-col items-center justify-center text-center p-20 bg-slate-50">
+                    <h3 class="text-blue-600 font-bold uppercase tracking-[0.3em] mb-4">Unit 09 Study Deck</h3>
+                    <h1 class="text-7xl font-black text-slate-900 mb-8">Vocabulary Workshop</h1>
+                    <div class="w-24 h-2 bg-red-600 rounded-full mb-12"></div>
+                    <p class="text-xl text-slate-400 font-bold uppercase tracking-widest">Grade 7 Level B</p>
+                </div>
+            `;
+            stage.appendChild(intro);
+
+            // Vocab Slides
+            wordData.forEach((item, idx) => {
+                const slide = document.createElement('div');
+                slide.className = 'slide';
+                slide.innerHTML = `
+                    <button class="nav-btn-top nav-prev" onclick="changeSlide(-1)"><i class="fas fa-arrow-left"></i> Previous</button>
+                    <button class="nav-btn-top nav-next" onclick="changeSlide(1)">Next <i class="fas fa-arrow-right"></i></button>
+                    
+                    <div class="grid grid-cols-[1.2fr_1fr] h-full">
+                        <div class="p-16 pt-24 flex flex-col justify-center">
+                            <div class="flex items-center gap-6 mb-8">
+                                <span class="text-4xl font-black text-blue-700 leading-none">${item.id}.</span>
+                                <h2 class="entry-word text-6xl capitalize leading-none">${item.word}</h2>
+                                <button class="speaker-btn ml-auto" onclick="playVocab(${item.id}, this)">
+                                    <i class="fas fa-volume-up fa-2x"></i>
+                                </button>
+                            </div>
+                            <div class="space-y-10">
+                                <div>
+                                    <span class="text-[10px] font-black uppercase tracking-widest text-slate-300 block mb-2">Definition</span>
+                                    <p class="text-2xl text-slate-600 font-semibold italic leading-relaxed">"${item.meaning}"</p>
+                                </div>
+                                <div class="bg-slate-50 p-8 rounded-3xl border-l-8 border-red-500 shadow-inner">
+                                    <span class="text-[10px] font-black uppercase tracking-widest text-red-500 block mb-2">Example Sentence</span>
+                                    <p class="text-2xl text-slate-800 font-bold leading-tight">
+                                        ${highlightWord(item.sentence, item.word)}
+                                    </p>
+                                </div>
+                                <div class="grid grid-cols-2 gap-10 border-t border-slate-100 pt-8">
+                                    <div>
+                                        <span class="text-[10px] font-black uppercase tracking-widest text-slate-300 block mb-1">Synonyms</span>
+                                        <p class="synonym-text text-xl">${item.synonyms}</p>
+                                    </div>
+                                    <div>
+                                        <span class="text-[10px] font-black uppercase tracking-widest text-slate-300 block mb-1">Antonyms</span>
+                                        <p class="antonym-text text-xl">${item.antonyms}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="visual-hero">
+                            <span class="filter drop-shadow-2xl z-10">${item.emoji}</span>
+                        </div>
+                    </div>
+                `;
+                stage.appendChild(slide);
+            });
+        }
+
+        function changeSlide(direction) {
+            const slides = document.querySelectorAll('.slide');
+            if (activeAudio) {
+                activeAudio.pause();
+                activeAudio.currentTime = 0;
+                document.querySelectorAll('.speaker-btn').forEach(i => i.classList.remove('playing'));
+            }
+
+            slides[currentSlideIndex].classList.remove('active');
+            currentSlideIndex = (currentSlideIndex + direction + slides.length) % slides.length;
+            slides[currentSlideIndex].classList.add('active');
+            
+            document.getElementById('progress-val').innerText = `SLIDE ${currentSlideIndex + 1} / ${slides.length}`;
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+                e.preventDefault();
+                changeSlide(1);
+            }
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                changeSlide(-1);
+            }
+        });
+
+        window.onload = createSlides;
+    </script>
+</body>
+</html>
